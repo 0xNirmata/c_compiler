@@ -7,7 +7,7 @@ build/
 *.so
 
 # Executable
-c_compiler
+/c_compiler
 
 # CMake
 CMakeCache.txt
@@ -26,3 +26,4 @@ cmake_install.cmake
 # Tests (pas versionnés)
 writing-a-c-compiler-tests/
 *.txt
+!CMakeLists.txt
