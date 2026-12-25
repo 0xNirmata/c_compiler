@@ -67,3 +67,10 @@ Un fichier qui contient un opérateur est rejeté :
 printf 'return 1 + 2;\n' > /tmp/plus.c
 ./c_compiler /tmp/plus.c
 ```
+
+## À faire
+
+- `includes/Parser.hpp:128` : `enum keyword` devrait être le type `Keyword` déclaré dans `includes/Lexer.hpp:9`. La compilation s'arrête ici.
+- `srcs/parser/Parser.cpp:49` : `TOKEN_KEYWORD` n'existe pas. La ligne 37 compare une valeur signée et une valeur non signée, ce que `-Werror` refuse.
+- `srcs/lexer/lexer.cpp:375-385` : les opérateurs sont isolés mais `tokenizeOperator` n'est jamais appelée, donc chaque opérateur est signalé comme caractère non reconnu.
+- `srcs/lexer/lexer.cpp:13` : `at(0)` lève une exception sur un fichier vide avant le test de fichier vide.

@@ -67,3 +67,10 @@ A file containing an operator is rejected:
 printf 'return 1 + 2;\n' > /tmp/plus.c
 ./c_compiler /tmp/plus.c
 ```
+
+## To do
+
+- `includes/Parser.hpp:128`: `enum keyword` should be the `Keyword` type declared in `includes/Lexer.hpp:9`. The build stops here.
+- `srcs/parser/Parser.cpp:49`: `TOKEN_KEYWORD` does not exist. Line 37 compares a signed and an unsigned value, which `-Werror` rejects.
+- `srcs/lexer/lexer.cpp:375-385`: operators are split out but `tokenizeOperator` is never called, so every operator is reported as an unrecognized character.
+- `srcs/lexer/lexer.cpp:13`: `at(0)` throws on an empty file before the empty-file check.
